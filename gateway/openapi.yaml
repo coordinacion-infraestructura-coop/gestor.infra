@@ -4223,6 +4223,39 @@ paths:
       responses:
         "200":
           description: OK
+  /api/v1/datos-externos/tablero/acciones-territorio/{seccion}:
+    get:
+      operationId: tableroGobiernoAccionesTerritorio
+      summary: Tablero de Gobierno — Acciones en Territorio (ADR-037, solo Admin y Autoridad)
+      tags: [datos-externos]
+      parameters:
+        - name: seccion
+          in: path
+          required: true
+          type: string
+      x-google-backend:
+        address: "https://svc-datos-externos-276787280674.southamerica-east1.run.app"
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: "https://svc-datos-externos-276787280674.southamerica-east1.run.app"
+      responses:
+        "200":
+          description: OK
+    options:
+      operationId: corsTableroGobiernoAccionesTerritorio
+      summary: CORS preflight
+      security: []
+      parameters:
+        - name: seccion
+          in: path
+          required: true
+          type: string
+      x-google-backend:
+        address: "https://svc-datos-externos-276787280674.southamerica-east1.run.app"
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: "https://svc-datos-externos-276787280674.southamerica-east1.run.app"
+      responses:
+        "200":
+          description: OK
   /api/v1/datos-externos/tablero/politico/{seccion}:
     get:
       operationId: tableroGobiernoPolitico
