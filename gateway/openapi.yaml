@@ -4896,6 +4896,36 @@ paths:
         "200":
           description: OK
 
+  /api/v1/privada/planificacion/programas/{programa_id}/campos-fuente:
+    parameters:
+      - in: path
+        name: programa_id
+        required: true
+        type: string
+    get:
+      operationId: planifCamposFuente
+      summary: "Planificación — campos del panel para columnas vinculadas (§14)"
+      tags: [privada]
+      x-google-backend:
+        address: "https://svc-privada-iwni7vc2qq-rj.a.run.app"
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: "https://svc-privada-iwni7vc2qq-rj.a.run.app"
+      responses:
+        "200":
+          description: OK
+    options:
+      operationId: corsPlanifCamposFuente
+      summary: CORS preflight
+      tags: [privada]
+      security: []
+      x-google-backend:
+        address: "https://svc-privada-iwni7vc2qq-rj.a.run.app"
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: "https://svc-privada-iwni7vc2qq-rj.a.run.app"
+      responses:
+        "200":
+          description: OK
+
   /api/v1/privada/planificacion/programas/{programa_id}/localidades:
     parameters:
       - in: path
